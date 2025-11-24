@@ -1,0 +1,36 @@
+﻿@model EFCore__UseCase.Models.ProductCategoryModel
+
+<div class="text-center">
+    <h1 class="display-4">لیست گروه محصولات</h1>
+
+    <!-- لینک داخلی به اکشن CreateProductCategory -->
+    <p>
+        <a asp-action="CreateProductCategory" asp-controller="Home" class="btn btn-success">
+            ایجاد جدید
+        </a>
+    </p>
+
+    <table class="table table-responsive table-striped table-bordered">
+        <thead>
+            <tr>
+                <td>#</td>
+                <td>نام</td>
+                <td>تاریخ ایجاد</td>
+                <td>عملیات</td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ProductCategories)
+            {
+                <tr>
+                    <th>@item.id</th>
+                    <th>@item.name</th>
+                    <th>@item.CreationDate</th>
+                    <th>
+                        <a asp-action="Edit" asp-route-id="@item.id">ویرایش</a>
+                    </th>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

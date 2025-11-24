@@ -1,0 +1,62 @@
+﻿@model List<EFCore.Application.Contracts.Product.ProductViewModel>
+
+<h2>لیست محصولات</h2>
+
+<form method="get">
+    <input type="text" name="name" placeholder="نام محصول" class="form-control" />
+    <label>
+        <input type="checkbox" name="isRemoved" /> فقط حذف شده‌ها
+    </label>
+    <button class="btn btn-primary">جستجو</button>
+</form>
+
+<a class="btn btn-success mt-3" href="/Product/Create">ایجاد محصول جدید</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>نام</th>
+            <th>قیمت</th>
+            <th>دسته‌بندی</th>
+            <th>تاریخ ایجاد</th>
+            <th>وضعیت</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.UnitPrice</td>
+                <td>@item.Category</td>
+                <td>@item.CreationDate</td>
+                <td>
+                    @if (item.IsRemoved)
+                    {
+                        <span class="text-danger">حذف شده</span>
+                    }
+                    else
+                    {
+                        <span class="text-success">فعال</span>
+                    }
+                </td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Product/Edit/@item.Id">ویرایش</a>
+
+                    @if (!item.IsRemoved)
+                    {
+                        <a class="btn btn-danger btn-sm" href="/Product/Remove/@item.Id">حذف</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-secondary btn-sm" href="/Product/Restore/@item.Id">بازگردانی</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
